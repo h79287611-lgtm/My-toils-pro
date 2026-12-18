@@ -56,137 +56,71 @@
     }
 
     #loadingOverlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(4px);
-      z-index: 999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      color: #fff;
-      gap: 14px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px); z-index: 999; display: none;
+      align-items: center; justify-content: center; flex-direction: column;
+      color: #fff; gap: 14px;
     }
     #loadingOverlay.show { display: flex; }
     .spinner {
-      width: 44px;
-      height: 44px;
-      border: 4px solid rgba(255,255,255,0.2);
-      border-top-color: #14b8a6;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+      width: 44px; height: 44px; border: 4px solid rgba(255,255,255,0.2);
+      border-top-color: #14b8a6; border-radius: 50%; animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     #toastContainer {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 1000;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: 90%;
-      max-width: 380px;
-      pointer-events: none;
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      z-index: 1000; display: flex; flex-direction: column; gap: 8px;
+      width: 90%; max-width: 380px; pointer-events: none;
     }
     .toast {
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-      border-left: 4px solid var(--primary);
+      background: #0f172a; color: #fff; padding: 12px 16px; border-radius: 12px;
+      font-size: 0.88rem; font-weight: 500; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); border-left: 4px solid var(--primary);
       animation: slideUp 0.25s ease;
     }
     .toast.success { border-left-color: var(--success); }
     .toast.error { border-left-color: var(--danger); }
     .toast.warning { border-left-color: var(--warning); }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
     .app-shell { display: flex; min-height: 100vh; }
 
     .sidebar {
-      width: var(--sidebar-w);
-      background: var(--sidebar-bg);
-      color: var(--sidebar-text);
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      z-index: 40;
-      display: flex;
-      flex-direction: column;
-      padding: 20px 14px;
-      transition: transform 0.28s ease;
+      width: var(--sidebar-w); background: var(--sidebar-bg); color: var(--sidebar-text);
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 40;
+      display: flex; flex-direction: column; padding: 20px 14px; transition: transform 0.28s ease;
     }
     .sidebar-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 6px 10px 22px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px; padding: 6px 10px 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px;
     }
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, #0d9488, #0f766e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem;
     }
     .brand-text h2 { margin: 0; font-size: 1.05rem; color: #fff; font-weight: 700; }
     .brand-text span { font-size: 0.72rem; color: #94a3b8; }
 
     .sidebar-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .side-btn {
-      background: transparent;
-      border: none;
-      color: var(--sidebar-text);
-      padding: 12px 14px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: left;
-      width: 100%;
+      background: transparent; border: none; color: var(--sidebar-text);
+      padding: 12px 14px; border-radius: 12px; display: flex; align-items: center;
+      gap: 12px; font-size: 0.92rem; font-weight: 500; cursor: pointer;
+      transition: all 0.2s; text-align: left; width: 100%;
     }
     .side-btn i { width: 20px; text-align: center; font-size: 1rem; }
     .side-btn:hover { background: rgba(255,255,255,0.06); color: #fff; }
     .side-btn.active {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
+      color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
     }
 
     .sidebar-footer { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 14px; font-size: 0.8rem; }
     .side-user {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px;
-      background: rgba(255,255,255,0.05);
-      border-radius: 12px;
-      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 10px; padding: 8px;
+      background: rgba(255,255,255,0.05); border-radius: 12px; margin-bottom: 10px;
     }
     .side-user img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
     .side-user-info { overflow: hidden; }
@@ -194,122 +128,65 @@
     .side-user-info .email { color: #94a3b8; font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .main-wrap {
-      flex: 1;
-      margin-left: var(--sidebar-w);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      padding-bottom: 30px;
+      flex: 1; margin-left: var(--sidebar-w); display: flex; flex-direction: column;
+      min-height: 100vh; padding-bottom: 30px;
     }
 
     .topbar {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 25;
+      background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 25;
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; }
     .menu-toggle {
-      display: none;
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      font-size: 1.1rem;
-      cursor: pointer;
+      display: none; background: none; border: 1px solid var(--border); color: var(--text);
+      width: 38px; height: 38px; border-radius: 10px; font-size: 1.1rem; cursor: pointer;
     }
     .page-title { margin: 0; font-size: 1.15rem; font-weight: 700; }
     .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem;
+      font-weight: 600; padding: 5px 10px; border-radius: 999px;
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
     }
     .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); }
     .sync-dot.online { background: var(--success); }
 
     .topbar-right { display: flex; align-items: center; gap: 10px; }
     .top-icon-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
     .top-icon-btn:hover { border-color: var(--primary); color: var(--primary); }
 
     main { padding: 24px; max-width: 1120px; width: 100%; margin: 0 auto; }
-
     .tab-pane { display: none; animation: fadeIn 0.2s ease; }
     .tab-pane.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+      background: var(--card); border-radius: var(--radius); padding: 20px;
+      margin-bottom: 18px; box-shadow: var(--shadow); border: 1px solid var(--border);
     }
     .card-hdr {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
     }
     .card-hdr h3 { margin: 0; font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .badge {
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-weight: 700;
+      font-size: 0.72rem; padding: 4px 10px; border-radius: 999px;
+      background: var(--primary-light); color: var(--primary-dark); font-weight: 700;
     }
     [data-theme="dark"] .badge { color: #5eead4; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
     .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      gap: 14px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px;
     }
     .stat-ico {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
+      width: 48px; height: 48px; border-radius: 14px; display: flex;
+      align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
     }
     .stat-ico.green { background: var(--success-bg); color: var(--success); }
     .stat-ico.red { background: var(--danger-bg); color: var(--danger); }
@@ -317,43 +194,26 @@
     .stat-ico.teal { background: var(--primary-light); color: var(--primary); }
     .stat-val { font-size: 1.45rem; font-weight: 800; line-height: 1.1; }
     .stat-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+    .stat-sub { font-size: 0.72rem; color: var(--primary); font-weight: 600; margin-top: 2px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .month-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; gap: 10px; flex-wrap: wrap;
     }
     .month-bar select {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 600;
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.92rem; font-weight: 600;
     }
     .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
     .day-hdr { font-size: 0.75rem; font-weight: 700; color: var(--muted); padding-bottom: 6px; text-transform: uppercase; }
     .day-cell {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 4px;
-      cursor: pointer;
-      min-height: 62px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      font-size: 0.92rem;
-      font-weight: 700;
-      transition: transform 0.12s, border-color 0.15s;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 4px; cursor: pointer; min-height: 62px; display: flex;
+      flex-direction: column; justify-content: center; align-items: center;
+      font-size: 0.92rem; font-weight: 700; transition: transform 0.12s, border-color 0.15s;
     }
     .day-cell:hover:not(.empty) { border-color: var(--primary); transform: translateY(-2px); }
     .day-cell.empty { background: transparent; border: none; cursor: default; }
@@ -362,49 +222,929 @@
     [data-theme="dark"] .day-cell.present { color: #6ee7b7; }
     [data-theme="dark"] .day-cell.absent { color: #fca5a5; }
     .ot-tag {
-      font-size: 0.65rem;
-      background: var(--primary);
-      color: #fff;
-      border-radius: 6px;
-      padding: 2px 6px;
-      margin-top: 4px;
-      font-weight: 700;
+      font-size: 0.65rem; background: var(--primary); color: #fff;
+      border-radius: 6px; padding: 2px 6px; margin-top: 4px; font-weight: 700;
     }
 
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     .form-group input, .form-group select {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.96rem;
-      background: var(--bg);
-      color: var(--text);
-      font-family: inherit;
+      width: 100%; padding: 11px 14px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.96rem; background: var(--bg); color: var(--text); font-family: inherit;
     }
     .form-group input:focus, .form-group select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
     }
 
     .btn {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.18s;
-      font-family: inherit;
+      width: 100%; padding: 12px 16px; border: none; border-radius: 10px;
+      background: var(--primary); color: #fff; font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; transition: background 0.18s; font-family: inherit;
     }
     .btn:hover { background: var(--primary-hover); }
-    .btn
+    .btn-google { background: #fff; color: #1f2937; border: 1px solid #cbd5e1; }
+    .btn-google:hover { background: #f8fafc; }
+    .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--primary); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #dc2626; }
+
+    .summary-row {
+      display: flex; justify-content: space-between; padding: 10px 0;
+      border-bottom: 1px dashed var(--border); font-size: 0.92rem;
+    }
+    .summary-row.total {
+      border-bottom: none; border-top: 2px solid var(--primary); margin-top: 8px;
+      padding-top: 12px; font-size: 1.15rem; font-weight: 800; color: var(--primary);
+    }
+    .summary-row.deduction { color: var(--danger); font-weight: 600; }
+    .pkr-box {
+      background: var(--primary-light); color: var(--primary-dark); padding: 10px 12px;
+      border-radius: 10px; margin-top: 10px; display: flex; justify-content: space-between;
+      font-weight: 700; font-size: 0.92rem;
+    }
+    [data-theme="dark"] .pkr-box { color: #5eead4; }
+
+    .note {
+      font-size: 0.8rem; color: var(--muted); background: var(--bg);
+      border-left: 3px solid var(--primary); padding: 10px 12px; border-radius: 8px;
+      margin-top: 12px; line-height: 1.5;
+    }
+
+    .switch-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .switch-row:last-child { border-bottom: none; }
+
+    nav.bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--card); border-top: 1px solid var(--border);
+      grid-template-columns: repeat(5, 1fr); z-index: 35; padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn {
+      background: none; border: none; padding: 10px 2px 8px; display: flex;
+      flex-direction: column; align-items: center; gap: 4px; font-size: 0.68rem;
+      color: var(--muted); font-weight: 600; cursor: pointer;
+    }
+    .nav-btn i { font-size: 1.15rem; }
+    .nav-btn.active { color: var(--primary); }
+
+    .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 38; }
+    .sidebar-backdrop.open { display: block; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(2px); z-index: 60; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); width: 100%; max-width: 420px; border-radius: 18px;
+      padding: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.28); border: 1px solid var(--border);
+    }
+    .modal h3 { margin: 0 0 14px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrap { margin-left: 0; padding-bottom: 78px; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      nav.bottom-nav { display: grid; }
+      .topbar { padding: 12px 14px; }
+      main { padding: 14px; }
+      .hide-mobile { display: none; }
+      .calendar-grid { gap: 5px; }
+      .day-cell { min-height: 52px; font-size: 0.85rem; }
+    }
+
+    @media print {
+      .sidebar, .topbar, nav.bottom-nav, #loadingOverlay, #toastContainer, .no-print { display: none !important; }
+      .main-wrap { margin-left: 0 !important; padding: 0 !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loadingOverlay">
+  <div class="spinner"></div>
+  <div id="loadingText" style="font-size:0.9rem; font-weight:600;">Syncing with Cloud...</div>
+</div>
+
+<div id="toastContainer"></div>
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-briefcase"></i></div>
+      <div class="brand-text">
+        <h2>My Tools Pro</h2>
+        <span>Attendance &amp; Payroll</span>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <button class="side-btn active" onclick="switchTab('home')" id="side-home">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+      </button>
+      <button class="side-btn" onclick="switchTab('attendance')" id="side-attendance">
+        <i class="fa-solid fa-calendar-check"></i> Attendance
+      </button>
+      <button class="side-btn" onclick="switchTab('salary')" id="side-salary">
+        <i class="fa-solid fa-wallet"></i> Salary &amp; OT
+      </button>
+      <button class="side-btn" onclick="switchTab('converter')" id="side-converter">
+        <i class="fa-solid fa-right-left"></i> SAR ⇄ PKR
+      </button>
+      <button class="side-btn" onclick="switchTab('settings')" id="side-settings">
+        <i class="fa-solid fa-gear"></i> Settings &amp; Cloud
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="side-user" id="sideUserBox">
+        <div class="brand-icon" style="width:34px;height:34px;font-size:0.9rem;border-radius:50%;"><i class="fa-solid fa-user"></i></div>
+        <div class="side-user-info">
+          <div class="name">Guest User</div>
+          <div class="email">Not signed in</div>
+        </div>
+      </div>
+      <button class="side-btn" id="sideLoginBtn" onclick="googleSignIn()" style="background:rgba(255,255,255,0.08);color:#fff;">
+        <i class="fa-brands fa-google"></i> Sign in with Google
+      </button>
+      <button class="side-btn" id="sideLogoutBtn" onclick="googleSignOut()" style="display:none;color:#fca5a5;">
+        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar(true)"><i class="fa-solid fa-bars"></i></button>
+        <div><h1 class="page-title" id="pageTitle">Dashboard</h1></div>
+      </div>
+      <div class="topbar-right">
+        <span class="sync-pill">
+          <span class="sync-dot" id="cloudDot"></span>
+          <span id="cloudLabel">Offline</span>
+        </span>
+        <button class="top-icon-btn" onclick="toggleTheme()" title="Toggle Dark Mode">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="top-icon-btn hide-mobile" onclick="syncToCloud(true)">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Sync
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="tab-home" class="tab-pane active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-ico green"><i class="fa-solid fa-user-check"></i></div>
+            <div><div class="stat-val" id="homePresent">0</div><div class="stat-lbl">Present Days</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-ico red"><i class="fa-solid fa-user-xmark"></i></div>
+            <div><div class="stat-val" id="homeAbsent">0</div><div class="stat-lbl">Absent Days</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-ico amber"><i class="fa-solid fa-clock"></i></div>
+            <div><div class="stat-val" id="homeOT">0 h</div><div class="stat-lbl">Overtime Hours</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-ico teal"><i class="fa-solid fa-money-bill-wave"></i></div>
+            <div>
+              <div class="stat-val" id="homeNet">0</div>
+              <div class="stat-lbl">Est. Net (SAR)</div>
+              <div class="stat-sub" id="homeNetPkr">≈ 0 PKR</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-hdr">
+              <h3><i class="fa-solid fa-scale-balanced" style="color:var(--primary)"></i> Saudi Labor Law Cycles</h3>
+              <span class="badge" id="homeMonthBadge">Current Month</span>
+            </div>
+            <div class="note">
+              <strong>Attendance Cycle:</strong> 1st to 30th of the calendar month.<br>
+              <strong>Overtime Cycle:</strong> 16th of previous month to 15th of current month.<br>
+              <strong>OT Hourly Rate:</strong> (Basic ÷ 30 ÷ 8) × 1.5<br>
+              <strong>Absence Deduction:</strong> (Basic + Allowances) ÷ 30 × Absent Days
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hdr"><h3><i class="fa-solid fa-bolt" style="color:var(--warning)"></i> Quick Actions</h3></div>
+            <div class="row-2" style="margin-bottom:10px;">
+              <button class="btn" onclick="switchTab('attendance')"><i class="fa-solid fa-calendar-plus"></i> Mark Attendance</button>
+              <button class="btn btn-secondary" onclick="switchTab('salary')"><i class="fa-solid fa-calculator"></i> Salary Sheet</button>
+            </div>
+            <div class="row-2">
+              <button class="btn btn-secondary" onclick="switchTab('converter')"><i class="fa-solid fa-coins"></i> Convert SAR</button>
+              <button class="btn btn-secondary" onclick="syncToCloud(true)"><i class="fa-solid fa-rotate"></i> Cloud Sync</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-attendance" class="tab-pane">
+        <div class="card">
+          <div class="month-bar">
+            <select id="attMonthSelect" onchange="renderCalendar()"></select>
+            <span class="badge" id="attSummaryBadge">0P / 0A / 0 OT</span>
+          </div>
+          <div class="calendar-grid">
+            <div class="day-hdr">Sun</div><div class="day-hdr">Mon</div><div class="day-hdr">Tue</div>
+            <div class="day-hdr">Wed</div><div class="day-hdr">Thu</div><div class="day-hdr">Fri</div><div class="day-hdr">Sat</div>
+          </div>
+          <div class="calendar-grid" id="calendarDays"></div>
+          <div class="note"><i class="fa-solid fa-circle-info"></i> Tap any date to update <strong>Present / Absent</strong> status and <strong>Overtime Hours</strong>.</div>
+        </div>
+      </section>
+
+      <section id="tab-salary" class="tab-pane">
+        <div class="grid-2">
+          <div class="card no-print">
+            <div class="card-hdr">
+              <h3><i class="fa-solid fa-sliders" style="color:var(--primary)"></i> Salary Inputs</h3>
+              <span class="badge">Live Auto-Calc</span>
+            </div>
+            <div class="form-group">
+              <label for="salMonthSelect">Select Month</label>
+              <select id="salMonthSelect" onchange="loadSalaryForMonth()"></select>
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="basicSalary">Basic Salary (SAR)</label>
+                <input type="number" id="basicSalary" inputmode="decimal" step="0.01" oninput="calculateSalary()" />
+              </div>
+              <div class="form-group">
+                <label for="otherAllowance">Allowances (SAR)</label>
+                <input type="number" id="otherAllowance" inputmode="decimal" step="0.01" oninput="calculateSalary()" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label for="presentDays">Present Days</label>
+                <input type="number" id="presentDays" inputmode="numeric" min="0" max="30" oninput="onPresentInput()" />
+              </div>
+              <div class="form-group">
+                <label for="absentDays">Absent Days</label>
+                <input type="number" id="absentDays" inputmode="numeric" min="0" max="30" oninput="onAbsentInput()" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="otHours">Overtime Hours (1.5x)</label>
+              <input type="number" id="otHours" inputmode="decimal" step="0.5" min="0" oninput="calculateSalary()" />
+            </div>
+            <button class="btn" onclick="saveSalarySettings()"><i class="fa-solid fa-floppy-disk"></i> Save &amp; Sync Salary</button>
+          </div>
+
+          <div class="card" id="payslipCard">
+            <div class="card-hdr">
+              <h3><i class="fa-solid fa-file-invoice-dollar" style="color:var(--success)"></i> Salary Summary</h3>
+              <span class="badge" id="slipMonthLabel">December 2026</span>
+            </div>
+            <div class="summary-row"><span>Basic Salary</span><strong id="sumBasic">0.00 SAR</strong></div>
+            <div class="summary-row"><span>Other Allowances</span><strong id="sumAllow">0.00 SAR</strong></div>
+            <div class="summary-row"><span>Gross Salary</span><strong id="sumGross">0.00 SAR</strong></div>
+            <div class="summary-row"><span>OT Hourly Rate (1.5x)</span><strong id="sumOtRate">0.00 SAR/h</strong></div>
+            <div class="summary-row"><span>Overtime Pay (<span id="sumOtHrs">0</span> hrs)</span><strong id="sumOtPay" style="color:var(--success)">+0.00 SAR</strong></div>
+            <div class="summary-row deduction"><span id="sumDedLabel">Absence Deduction (0 days)</span><span id="sumDed">-0.00 SAR</span></div>
+            <div class="summary-row total"><span>Total Net Salary</span><span id="sumNet">0.00 SAR</span></div>
+            <div class="pkr-box">
+              <span>PKR Equivalent (@ <span id="sumRateUsed">74</span>)</span>
+              <span id="sumNetPkr">0 PKR</span>
+            </div>
+            <button class="btn btn-secondary no-print" style="margin-top:12px;" onclick="window.print()">
+              <i class="fa-solid fa-file-pdf"></i> Print / Save PDF Slip
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-converter" class="tab-pane">
+        <div class="card" style="max-width:560px; margin:0 auto;">
+          <div class="card-hdr">
+            <h3><i class="fa-solid fa-right-left" style="color:var(--primary)"></i> SAR ⇄ PKR Converter</h3>
+            <span class="badge">Offline Ready</span>
+          </div>
+          <div class="form-group">
+            <label for="convRate">Exchange Rate (1 SAR in PKR)</label>
+            <input type="number" id="convRate" inputmode="decimal" step="0.01" oninput="saveConvRate(); convertCurrency('sar');" />
+          </div>
+          <div class="form-group">
+            <label for="convSar">Saudi Riyal (SAR)</label>
+            <input type="number" id="convSar" inputmode="decimal" step="0.01" placeholder="Enter SAR" oninput="convertCurrency('sar')" />
+          </div>
+          <div class="form-group">
+            <label for="convPkr">Pakistani Rupee (PKR)</label>
+            <input type="number" id="convPkr" inputmode="decimal" step="0.01" placeholder="Enter PKR" oninput="convertCurrency('pkr')" />
+          </div>
+          <div class="note" id="convResultNote">Enter an amount in SAR or PKR to convert instantly.</div>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab-pane">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-hdr"><h3><i class="fa-solid fa-cloud" style="color:var(--primary)"></i> Google Account &amp; Sync</h3></div>
+            <div id="settingsStatus" class="note" style="margin-top:0; margin-bottom:14px;">Sign in with Google to auto-save your attendance &amp; salary data across all devices.</div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button class="btn btn-google" id="setGoogleIn" onclick="googleSignIn()">
+                <i class="fa-brands fa-google" style="color:#4285F4;"></i> Sign in with Google
+              </button>
+              <button class="btn btn-secondary" id="setGoogleOut" style="display:none;" onclick="googleSignOut()">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+              </button>
+              <div class="row-2">
+                <button class="btn" onclick="syncToCloud(true)"><i class="fa-solid fa-cloud-arrow-up"></i> Push to Cloud</button>
+                <button class="btn btn-secondary" onclick="restoreFromCloud()"><i class="fa-solid fa-cloud-arrow-down"></i> Pull from Cloud</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hdr"><h3><i class="fa-solid fa-gear" style="color:var(--muted)"></i> App Preferences &amp; Data</h3></div>
+            <div class="switch-row">
+              <div>
+                <strong>Dark Mode</strong>
+                <div style="font-size:0.75rem; color:var(--muted);">Switch between light &amp; dark theme</div>
+              </div>
+              <button class="top-icon-btn" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> Toggle</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+              <div class="row-2">
+                <button class="btn btn-secondary" onclick="exportBackup()"><i class="fa-solid fa-download"></i> Export JSON</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()"><i class="fa-solid fa-upload"></i> Import JSON</button>
+                <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+              </div>
+              <button class="btn btn-danger" onclick="resetAllData()"><i class="fa-solid fa-trash-can"></i> Reset All Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('home')" id="nav-home"><i class="fa-solid fa-chart-pie"></i><span>Home</span></button>
+  <button class="nav-btn" onclick="switchTab('attendance')" id="nav-attendance"><i class="fa-solid fa-calendar-check"></i><span>Attend.</span></button>
+  <button class="nav-btn" onclick="switchTab('salary')" id="nav-salary"><i class="fa-solid fa-wallet"></i><span>Salary</span></button>
+  <button class="nav-btn" onclick="switchTab('converter')" id="nav-converter"><i class="fa-solid fa-right-left"></i><span>Convert</span></button>
+  <button class="nav-btn" onclick="switchTab('settings')" id="nav-settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+</nav>
+
+<div class="modal-backdrop" id="dayModal">
+  <div class="modal">
+    <h3><i class="fa-solid fa-pen-to-square" style="color:var(--primary)"></i> <span id="dayModalTitle">Edit Day</span></h3>
+    <div class="form-group">
+      <label for="dayStatus">Attendance Status</label>
+      <select id="dayStatus">
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+        <option value="">Clear</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="dayOT">Overtime Hours</label>
+      <input type="number" id="dayOT" inputmode="decimal" step="0.5" min="0" placeholder="0" />
+    </div>
+    <div class="row-2">
+      <button class="btn" onclick="saveDayEdit()"><i class="fa-solid fa-check"></i> Save</button>
+      <button class="btn btn-secondary" onclick="closeDayModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "my_tools_pro_v4_data";
+  const THEME_KEY = "my_tools_pro_theme";
+  const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  function getCurrentMonthKey() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  }
+
+  function formatMonthLabel(monthKey) {
+    const [y, m] = monthKey.split("-").map(Number);
+    return `${MONTH_NAMES[m - 1]} ${y}`;
+  }
+
+  function populateDynamicMonths() {
+    const now = new Date();
+    const currentKey = getCurrentMonthKey();
+    const options = [];
+    for (let offset = -6; offset <= 12; offset++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      options.push({ key, label: formatMonthLabel(key) });
+    }
+    ["attMonthSelect", "salMonthSelect"].forEach(id => {
+      const el = document.getElementById(id);
+      const prev = el.value;
+      el.innerHTML = options.map(o => `<option value="${o.key}">${o.label}</option>`).join("");
+      el.value = options.some(o => o.key === prev) ? prev : currentKey;
+    });
+    document.getElementById("homeMonthBadge").textContent = formatMonthLabel(currentKey);
+  }
+
+  function buildPreloadedData() {
+    const att = {};
+    att["2026-11"] = {};
+    for (let d = 1; d <= 30; d++) {
+      const k = String(d).padStart(2, "0");
+      if (d === 15 || d === 29) att["2026-11"][k] = { status: "absent", ot: 0 };
+      else att["2026-11"][k] = { status: "present", ot: d === 1 ? 3 : (d <= 29 ? 3 : 0) };
+    }
+    let novOtSum = Object.values(att["2026-11"]).reduce((s, v) => s + (v.ot || 0), 0);
+    if (novOtSum !== 87) att["2026-11"]["01"].ot = Math.max(0, att["2026-11"]["01"].ot + (87 - novOtSum));
+
+    att["2026-12"] = {};
+    for (let d = 1; d <= 18; d++) {
+      const k = String(d).padStart(2, "0");
+      att["2026-12"][k] = { status: "present", ot: d <= 8 ? 2 : 0 };
+    }
+
+    return {
+      basicSalary: 1050,
+      otherAllowance: 350,
+      convRate: 74.0,
+      attendance: att,
+      salaryOverrides: {
+        "2026-11": { present: 28, absent: 2, ot: 87 },
+        "2026-12": { present: 18, absent: 12, ot: 16 }
+      },
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  let appData = loadLocalData();
+  let editingDay = null;
+  let cloudTimer = null;
+
+  function loadLocalData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    const fresh = buildPreloadedData();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+    return fresh;
+  }
+
+  function showToast(msg, type = "success") {
+    const c = document.getElementById("toastContainer");
+    const el = document.createElement("div");
+    const icon = type === "success" ? "fa-circle-check" : type === "error" ? "fa-circle-exclamation" : "fa-circle-info";
+    el.className = `toast ${type}`;
+    el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+    c.appendChild(el);
+    setTimeout(() => { el.remove(); }, 3200);
+  }
+  window.showToast = showToast;
+
+  function setLoading(show, text = "Syncing with Cloud...") {
+    const ov = document.getElementById("loadingOverlay");
+    document.getElementById("loadingText").textContent = text;
+    if (show) ov.classList.add("show");
+    else ov.classList.remove("show");
+  }
+  window.setLoading = setLoading;
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    document.getElementById("themeIcon").className = t === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+  }
+  function toggleTheme() {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  }
+  applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
+  function toggleSidebar(open) {
+    document.getElementById("sidebar").classList.toggle("open", open);
+    document.getElementById("sidebarBackdrop").classList.toggle("open", open);
+  }
+
+  const TAB_TITLES = {
+    home: "Dashboard",
+    attendance: "Attendance Calendar",
+    salary: "Salary & Overtime",
+    converter: "SAR ⇄ PKR Converter",
+    settings: "Settings & Cloud Sync"
+  };
+
+  function switchTab(tab) {
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-btn, .side-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + tab).classList.add("active");
+    document.getElementById("nav-" + tab)?.classList.add("active");
+    document.getElementById("side-" + tab)?.classList.add("active");
+    document.getElementById("pageTitle").textContent = TAB_TITLES[tab] || "My Tools Pro";
+    toggleSidebar(false);
+    if (tab === "attendance") renderCalendar();
+    if (tab === "salary") loadSalaryForMonth();
+    if (tab === "home") updateHome();
+  }
+
+  function persistData() {
+    appData.updatedAt = new Date().toISOString();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    scheduleCloudSync();
+  }
+
+  function scheduleCloudSync() {
+    if (cloudTimer) clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(() => {
+      if (window.firebaseSyncFn) window.firebaseSyncFn(appData, false);
+    }, 1200);
+  }
+
+  function getMonthStats(monthKey) {
+    const m = appData.attendance[monthKey] || {};
+    let present = 0, absent = 0, ot = 0;
+    Object.values(m).forEach(v => {
+      if (v.status === "present") present++;
+      if (v.status === "absent") absent++;
+      ot += Number(v.ot || 0);
+    });
+    return { present, absent, ot };
+  }
+
+  function renderCalendar() {
+    const monthKey = document.getElementById("attMonthSelect").value;
+    const [year, month] = monthKey.split("-").map(Number);
+    const firstDay = new Date(year, month - 1, 1).getDay();
+    const daysInMonth = new Date(year, month, 0).getDate();
+    const container = document.getElementById("calendarDays");
+    container.innerHTML = "";
+    const mData = appData.attendance[monthKey] || {};
+
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement("div");
+      empty.className = "day-cell empty";
+      container.appendChild(empty);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const k = String(d).padStart(2, "0");
+      const rec = mData[k] || { status: "", ot: 0 };
+      const cell = document.createElement("div");
+      cell.className = "day-cell " + (rec.status || "");
+      cell.innerHTML = `<div>${d}</div>` + (rec.ot > 0 ? `<div class="ot-tag">${rec.ot}h</div>` : "");
+      cell.onclick = () => openDayModal(monthKey, k, rec);
+      container.appendChild(cell);
+    }
+
+    const st = getMonthStats(monthKey);
+    document.getElementById("attSummaryBadge").textContent = `${st.present}P / ${st.absent}A / ${st.ot} OT`;
+  }
+
+  function openDayModal(monthKey, dayKey, rec) {
+    editingDay = { monthKey, dayKey };
+    document.getElementById("dayModalTitle").textContent = `Edit ${monthKey}-${dayKey}`;
+    document.getElementById("dayStatus").value = rec.status || "";
+    document.getElementById("dayOT").value = rec.ot || "";
+    document.getElementById("dayModal").classList.add("open");
+  }
+  function closeDayModal() {
+    document.getElementById("dayModal").classList.remove("open");
+    editingDay = null;
+  }
+  function saveDayEdit() {
+    if (!editingDay) return;
+    const { monthKey, dayKey } = editingDay;
+    if (!appData.attendance[monthKey]) appData.attendance[monthKey] = {};
+    appData.attendance[monthKey][dayKey] = {
+      status: document.getElementById("dayStatus").value,
+      ot: parseFloat(document.getElementById("dayOT").value) || 0
+    };
+    if (appData.salaryOverrides && appData.salaryOverrides[monthKey]) delete appData.salaryOverrides[monthKey];
+    persistData();
+    closeDayModal();
+    renderCalendar();
+    updateHome();
+    showToast("Attendance updated!", "success");
+  }
+
+  function loadSalaryForMonth() {
+    const monthKey = document.getElementById("salMonthSelect").value;
+    document.getElementById("slipMonthLabel").textContent = formatMonthLabel(monthKey);
+    document.getElementById("basicSalary").value = appData.basicSalary ?? "";
+    document.getElementById("otherAllowance").value = appData.otherAllowance ?? "";
+    const ov = appData.salaryOverrides && appData.salaryOverrides[monthKey];
+    const st = getMonthStats(monthKey);
+    document.getElementById("presentDays").value = ov ? ov.present : st.present;
+    document.getElementById("absentDays").value = ov ? ov.absent : st.absent;
+    document.getElementById("otHours").value = ov ? ov.ot : st.ot;
+    calculateSalary();
+  }
+  function onPresentInput() {
+    const pVal = parseFloat(document.getElementById("presentDays").value);
+    if (!isNaN(pVal)) document.getElementById("absentDays").value = Math.max(0, 30 - Math.max(0, Math.min(30, pVal)));
+    calculateSalary();
+  }
+  function onAbsentInput() {
+    const aVal = parseFloat(document.getElementById("absentDays").value);
+    if (!isNaN(aVal)) document.getElementById("presentDays").value = Math.max(0, 30 - Math.max(0, Math.min(30, aVal)));
+    calculateSalary();
+  }
+  function calculateSalary() {
+    const basic = parseFloat(document.getElementById("basicSalary").value) || 0;
+    const allow = parseFloat(document.getElementById("otherAllowance").value) || 0;
+    const absent = Math.max(0, parseFloat(document.getElementById("absentDays").value) || 0);
+    const otHrs = Math.max(0, parseFloat(document.getElementById("otHours").value) || 0);
+    const rate = Number(appData.convRate || 74);
+    const gross = basic + allow;
+    const otRate = (basic / 30 / 8) * 1.5;
+    const otPay = otRate * otHrs;
+    const deduction = (gross / 30) * absent;
+    const net = Math.max(0, gross + otPay - deduction);
+    const netPkr = net * rate;
+
+    document.getElementById("sumBasic").textContent = basic.toFixed(2) + " SAR";
+    document.getElementById("sumAllow").textContent = allow.toFixed(2) + " SAR";
+    document.getElementById("sumGross").textContent = gross.toFixed(2) + " SAR";
+    document.getElementById("sumOtRate").textContent = otRate.toFixed(2) + " SAR/h";
+    document.getElementById("sumOtHrs").textContent = otHrs;
+    document.getElementById("sumOtPay").textContent = "+" + otPay.toFixed(2) + " SAR";
+    document.getElementById("sumDedLabel").textContent = `Absence Deduction (${absent} days)`;
+    document.getElementById("sumDed").textContent = "-" + deduction.toFixed(2) + " SAR";
+    document.getElementById("sumNet").textContent = net.toFixed(2) + " SAR";
+    document.getElementById("sumRateUsed").textContent = rate.toFixed(2);
+    document.getElementById("sumNetPkr").textContent = Math.round(netPkr).toLocaleString("en-PK") + " PKR";
+  }
+  function saveSalarySettings() {
+    const monthKey = document.getElementById("salMonthSelect").value;
+    appData.basicSalary = parseFloat(document.getElementById("basicSalary").value) || 0;
+    appData.otherAllowance = parseFloat(document.getElementById("otherAllowance").value) || 0;
+    if (!appData.salaryOverrides) appData.salaryOverrides = {};
+    appData.salaryOverrides[monthKey] = {
+      present: parseFloat(document.getElementById("presentDays").value) || 0,
+      absent: parseFloat(document.getElementById("absentDays").value) || 0,
+      ot: parseFloat(document.getElementById("otHours").value) || 0
+    };
+    calculateSalary();
+    persistData();
+    updateHome();
+    showToast("Salary saved & queued for cloud sync!", "success");
+  }
+
+  function updateHome() {
+    const monthKey = getCurrentMonthKey();
+    document.getElementById("homeMonthBadge").textContent = formatMonthLabel(monthKey);
+    const st = getMonthStats(monthKey);
+    const ov = appData.salaryOverrides && appData.salaryOverrides[monthKey];
+    const present = ov ? ov.present : st.present;
+    const absent = ov ? ov.absent : st.absent;
+    const ot = ov ? ov.ot : st.ot;
+    const basic = Number(appData.basicSalary || 0);
+    const allow = Number(appData.otherAllowance || 0);
+    const rate = Number(appData.convRate || 74);
+    const gross = basic + allow;
+    const net = Math.max(0, gross + (((basic / 30 / 8) * 1.5) * ot) - ((gross / 30) * absent));
+    document.getElementById("homePresent").textContent = present;
+    document.getElementById("homeAbsent").textContent = absent;
+    document.getElementById("homeOT").textContent = ot + " h";
+    document.getElementById("homeNet").textContent = net.toFixed(0);
+    document.getElementById("homeNetPkr").textContent = "≈ " + Math.round(net * rate).toLocaleString("en-PK") + " PKR";
+  }
+
+  function saveConvRate() {
+    appData.convRate = parseFloat(document.getElementById("convRate").value) || 74;
+    persistData();
+    updateHome();
+    calculateSalary();
+  }
+  function convertCurrency(source) {
+    const rate = parseFloat(document.getElementById("convRate").value) || 0;
+    const sarEl = document.getElementById("convSar");
+    const pkrEl = document.getElementById("convPkr");
+    const note = document.getElementById("convResultNote");
+    if (rate <= 0) { note.textContent = "Please enter a valid exchange rate."; return; }
+    if (source === "sar") {
+      const sar = parseFloat(sarEl.value);
+      if (isNaN(sar)) { pkrEl.value = ""; return; }
+      const pkr = sar * rate;
+      pkrEl.value = pkr.toFixed(2);
+      note.textContent = `${sar.toFixed(2)} SAR = ${pkr.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} PKR`;
+    } else {
+      const pkr = parseFloat(pkrEl.value);
+      if (isNaN(pkr)) { sarEl.value = ""; return; }
+      const sar = pkr / rate;
+      sarEl.value = sar.toFixed(2);
+      note.textContent = `${pkr.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} PKR = ${sar.toFixed(2)} SAR`;
+    }
+  }
+
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "my-tools-pro-backup.json";
+    a.click();
+    showToast("Backup JSON downloaded!", "success");
+  }
+  function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        appData = JSON.parse(reader.result);
+        persistData();
+        initUI();
+        showToast("Backup imported successfully!", "success");
+      } catch (e) { showToast("Invalid backup file.", "error"); }
+    };
+    reader.readAsText(file);
+  }
+  function resetAllData() {
+    if (!confirm("Reset all data to default records?")) return;
+    appData = buildPreloadedData();
+    persistData();
+    initUI();
+    showToast("All data reset to default.", "warning");
+  }
+
+  function googleSignIn() {
+    if (window.firebaseGoogleSignIn) window.firebaseGoogleSignIn();
+    else showToast("Cloud service is loading...", "warning");
+  }
+  function googleSignOut() {
+    if (window.firebaseGoogleSignOut) window.firebaseGoogleSignOut();
+  }
+  function syncToCloud(manual) {
+    if (window.firebaseSyncFn) window.firebaseSyncFn(appData, manual);
+    else if (manual) showToast("Please sign in with Google first.", "warning");
+  }
+  function restoreFromCloud() {
+    if (window.firebaseRestoreFn) window.firebaseRestoreFn();
+    else showToast("Please sign in with Google first.", "warning");
+  }
+
+  function initUI() {
+    populateDynamicMonths();
+    document.getElementById("convRate").value = appData.convRate || 74;
+    updateHome();
+    renderCalendar();
+    loadSalaryForMonth();
+  }
+  window.applyRestoredData = (data) => {
+    appData = data;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    initUI();
+  };
+
+  initUI();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA9TGun_t0EpY1EWZ9u_ExYw2_OLrHVKw0",
+    authDomain: "clearcutbg-5c022.firebaseapp.com",
+    projectId: "clearcutbg-5c022",
+    storageBucket: "clearcutbg-5c022.firebasestorage.app",
+    messagingSenderId: "706113339301",
+    appId: "1:706113339301:web:7c0999c483dd040dd7724c",
+    measurementId: "G-KD1ML1MPTY"
+  };
+
+  const dot = document.getElementById("cloudDot");
+  const label = document.getElementById("cloudLabel");
+  const setStatus = document.getElementById("settingsStatus");
+  const sideUser = document.getElementById("sideUserBox");
+  const sideIn = document.getElementById("sideLoginBtn");
+  const sideOut = document.getElementById("sideLogoutBtn");
+  const setIn = document.getElementById("setGoogleIn");
+  const setOut = document.getElementById("setGoogleOut");
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    const db = getFirestore(app);
+    let currentUser = null;
+
+    function getUserDocRef() {
+      return doc(db, "my_tools_pro_users", currentUser.uid);
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        dot.classList.add("online");
+        label.textContent = "Synced";
+        setStatus.innerHTML = `<strong>Connected:</strong> ${user.email}<br>Auto-sync is active across all your devices.`;
+        sideUser.innerHTML = `${user.photoURL ? `<img src="${user.photoURL}" alt="">` : `<div class="brand-icon" style="width:34px;height:34px;font-size:0.9rem;border-radius:50%;"><i class="fa-solid fa-user"></i></div>`}<div class="side-user-info"><div class="name">${user.displayName || "User"}</div><div class="email">${user.email}</div></div>`;
+        sideIn.style.display = "none"; sideOut.style.display = "flex";
+        setIn.style.display = "none"; setOut.style.display = "flex";
+
+        try {
+          window.setLoading(true, "Loading your cloud data...");
+          const snap = await getDoc(getUserDocRef());
+          if (snap.exists()) {
+            window.applyRestoredData(snap.data());
+            window.showToast("Cloud data loaded!", "success");
+          } else {
+            await setDoc(getUserDocRef(), appData);
+            window.showToast("Cloud backup created!", "success");
+          }
+        } catch (err) {
+          window.showToast("Sync error: " + err.message, "error");
+        } finally {
+          window.setLoading(false);
+        }
+      } else {
+        dot.classList.remove("online");
+        label.textContent = "Offline";
+        setStatus.textContent = "Sign in with Google to auto-save your attendance & salary data across all devices.";
+        sideUser.innerHTML = `<div class="brand-icon" style="width:34px;height:34px;font-size:0.9rem;border-radius:50%;"><i class="fa-solid fa-user"></i></div><div class="side-user-info"><div class="name">Guest User</div><div class="email">Not signed in</div></div>`;
+        sideIn.style.display = "flex"; sideOut.style.display = "none";
+        setIn.style.display = "flex"; setOut.style.display = "none";
+      }
+    });
+
+    window.firebaseGoogleSignIn = async () => {
+      try {
+        window.setLoading(true, "Opening Google Sign-In...");
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        window.showToast("Sign-in failed: " + err.message, "error");
+      } finally {
+        window.setLoading(false);
+      }
+    };
+
+    window.firebaseGoogleSignOut = async () => {
+      try {
+        await signOut(auth);
+        window.showToast("Signed out successfully.", "success");
+      } catch (err) {
+        window.showToast("Sign out failed: " + err.message, "error");
+      }
+    };
+
+    window.firebaseSyncFn = async (payload, manual = false) => {
+      if (!currentUser) {
+        if (manual) window.showToast("Please sign in with Google first!", "warning");
+        return;
+      }
+      try {
+        if (manual) window.setLoading(true, "Saving to Cloud...");
+        await setDoc(getUserDocRef(), payload);
+        label.textContent = "Synced";
+        if (manual) window.showToast("Data synced to Google Cloud!", "success");
+      } catch (err) {
+        if (manual) window.showToast("Sync failed: " + err.message, "error");
+      } finally {
+        if (manual) window.setLoading(false);
+      }
+    };
+
+    window.firebaseRestoreFn = async () => {
+      if (!currentUser) {
+        window.showToast("Please sign in with Google first!", "warning");
+        return;
+      }
+      try {
+        window.setLoading(true, "Restoring from Cloud...");
+        const snap = await getDoc(getUserDocRef());
+        if (snap.exists()) {
+          window.applyRestoredData(snap.data());
+          window.showToast("Restored latest backup!", "success");
+        } else {
+          window.showToast("No backup found yet.", "warning");
+        }
+      } catch (err) {
+        window.showToast("Restore failed: " + err.message, "error");
+      } finally {
+        window.setLoading(false);
+      }
+    };
+  } catch (err) {
+    setStatus.textContent = "Offline mode: " + err.message;
+  }
+</script>
+</body>
+</html>
