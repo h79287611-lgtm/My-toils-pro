@@ -169,7 +169,7 @@
             <div class="card-hdr"><h3>Saudi Labor Law Cycles</h3><span class="badge" id="homeMonthBadge"></span></div>
             <div class="note">
               <strong>Attendance Cycle:</strong> 1st to end of selected month.<br>
-              <strong>Overtime Cycle:</strong> 16th of previous month to 15th of selected month.<br>
+              <strong>Overtime Cycle:</strong> 16th of selected month to 15th of NEXT month.<br>
               <strong>OT Rate:</strong> (Basic ÷ 30 ÷ 8) × 1.5<br>
               <strong>Absence Deduction:</strong> (Basic + Allowances) ÷ 30 × Absent Days
             </div>
@@ -199,7 +199,7 @@
             <div class="day-hdr">Wed</div><div class="day-hdr">Thu</div><div class="day-hdr">Fri</div><div class="day-hdr">Sat</div>
           </div>
           <div class="calendar-grid" id="calendarDays"></div>
-          <div class="note">Tap any date to mark <strong>Present / Absent</strong> and <strong>Overtime Hours</strong>. Dashboard &amp; Salary automatically calculate the <strong>16th to 15th OT cycle</strong> from this calendar.</div>
+          <div class="note">Tap any date to mark <strong>Present / Absent</strong> and <strong>Overtime Hours</strong>. For any selected month (e.g., November), OT counts from <strong>16th of that month to 15th of next month</strong> (16 Nov – 15 Dec).</div>
         </div>
       </section>
 
@@ -216,7 +216,7 @@
               <div class="form-group"><label>Present Days</label><input type="number" id="presentDays" min="0" max="30" oninput="calculateSalary()" /></div>
               <div class="form-group"><label>Absent Days</label><input type="number" id="absentDays" min="0" max="30" oninput="calculateSalary()" /></div>
             </div>
-            <div class="form-group"><label>Overtime Hours (16th–15th Cycle)</label><input type="number" id="otHours" step="0.5" min="0" oninput="calculateSalary()" /></div>
+            <div class="form-group"><label>Overtime Hours (<span id="salOtCycleText">16th–15th</span>)</label><input type="number" id="otHours" step="0.5" min="0" oninput="calculateSalary()" /></div>
             <button class="btn" onclick="saveSalarySettings()">Save Base Salary &amp; Sync</button>
           </div>
           <div class="card">
@@ -297,21 +297,28 @@
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
   }
-  function getPrevMonthKey(monthKey) {
+  function getNextMonthKey(monthKey) {
     const [y, m] = monthKey.split("-").map(Number);
-    const d = new Date(y, m - 2, 1);
+    const d = new Date(y, m, 1);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
   }
   function formatMonthLabel(monthKey) {
     const [y, m] = monthKey.split("-").map(Number);
     return `${MONTH_NAMES[m - 1]} ${y}`;
   }
+  function formatOtCycleText(monthKey, nextKey) {
+    const m1 = MONTH_NAMES[Number(monthKey.split("-")[1]) - 1].slice(0, 3);
+    const m2 = MONTH_NAMES[Number(nextKey.split("-")[1]) - 1].slice(0, 3);
+    return `16 ${m1} – 15 ${m2}`;
+  }
 
-  // STRICT SAUDI LABOR LAW CYCLE: Attendance (1st-end), OT (16th prev month - 15th current month)
+  // CORRECT CYCLE:
+  // Attendance: 1st to end of selected month (e.g., 1 Nov - 30 Nov)
+  // Overtime:   16th of selected month to 15th of NEXT month (e.g., 16 Nov - 15 Dec)
   function getCycleStats(monthKey) {
     const cur = appData.attendance[monthKey] || {};
-    const prevKey = getPrevMonthKey(monthKey);
-    const prev = appData.attendance[prevKey] || {};
+    const nextKey = getNextMonthKey(monthKey);
+    const next = appData.attendance[nextKey] || {};
 
     let present = 0, absent = 0;
     Object.values(cur).forEach(v => {
@@ -320,16 +327,18 @@
     });
 
     let ot = 0;
+    // 16th to 31st of SELECTED month
     for (let d = 16; d <= 31; d++) {
-      const k = String(d).padStart(2, "0");
-      if (prev[k] && prev[k].ot) ot += Number(prev[k].ot);
-    }
-    for (let d = 1; d <= 15; d++) {
       const k = String(d).padStart(2, "0");
       if (cur[k] && cur[k].ot) ot += Number(cur[k].ot);
     }
+    // 1st to 15th of NEXT month
+    for (let d = 1; d <= 15; d++) {
+      const k = String(d).padStart(2, "0");
+      if (next[k] && next[k].ot) ot += Number(next[k].ot);
+    }
 
-    return { present, absent, ot, prevKey };
+    return { present, absent, ot, nextKey };
   }
 
   function populateDynamicMonths() {
@@ -417,7 +426,7 @@
     const net = Math.max(0, gross + (((basic / 30 / 8) * 1.5) * st.ot) - ((gross / 30) * st.absent));
 
     document.getElementById("homeMonthBadge").textContent = formatMonthLabel(monthKey);
-    document.getElementById("homeOtCycleLabel").textContent = `16 ${MONTH_NAMES[Number(st.prevKey.split("-")[1]) - 1].slice(0,3)} – 15 ${MONTH_NAMES[Number(monthKey.split("-")[1]) - 1].slice(0,3)}`;
+    document.getElementById("homeOtCycleLabel").textContent = formatOtCycleText(monthKey, st.nextKey);
     document.getElementById("homePresent").textContent = st.present;
     document.getElementById("homeAbsent").textContent = st.absent;
     document.getElementById("homeOT").textContent = st.ot + " h";
@@ -451,7 +460,7 @@
       container.appendChild(cell);
     }
     const st = getCycleStats(monthKey);
-    document.getElementById("attSummaryBadge").textContent = `${st.present}P / ${st.absent}A / ${st.ot} OT (16–15)`;
+    document.getElementById("attSummaryBadge").textContent = `${st.present}P / ${st.absent}A / ${st.ot} OT (${formatOtCycleText(monthKey, st.nextKey)})`;
   }
   function closeDayModal() { document.getElementById("dayModal").classList.remove("open"); editingDay = null; }
   function saveDayEdit() {
@@ -469,6 +478,7 @@
     const monthKey = document.getElementById("salMonthSelect").value;
     const st = getCycleStats(monthKey);
     document.getElementById("slipMonthLabel").textContent = formatMonthLabel(monthKey);
+    document.getElementById("salOtCycleText").textContent = formatOtCycleText(monthKey, st.nextKey);
     document.getElementById("basicSalary").value = appData.basicSalary ?? "";
     document.getElementById("otherAllowance").value = appData.otherAllowance ?? "";
     document.getElementById("presentDays").value = st.present;
@@ -529,6 +539,11 @@
   function initUI() { populateDynamicMonths(); document.getElementById("convRate").value = appData.convRate || 74; updateHome(); renderCalendar(); loadSalaryForMonth(); }
   window.applyRestoredData = (d) => { appData = d; localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); initUI(); };
   initUI();
+
+  // Offline Service Worker Registration
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 </script>
 
 <script type="module">
